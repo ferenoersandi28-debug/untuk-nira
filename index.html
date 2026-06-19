@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Nira</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #FFC0CB; /* Warna Pink Utama */
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 1s ease;
+        }
+
+        /* Efek Awan Membuka */
+        .cloud-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .cloud {
+            position: absolute;
+            width: 60%;
+            height: 100%;
+            background-color: #ffffff;
+            transition: transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cloud-left {
+            left: 0;
+            border-radius: 0 100px 100px 0;
+            box-shadow: 10px 0 30px rgba(0,0,0,0.05);
+        }
+
+        .cloud-right {
+            right: 0;
+            border-radius: 100px 0 0 100px;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+        }
+
+        /* Saat web terbuka, awan bergeser keluar */
+        .loaded .cloud-left {
+            transform: translateX(-100%);
+        }
+
+        .loaded .cloud-right {
+            transform: translateX(100%);
+        }
+
+        /* Konten Utama */
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+            max-width: 90%;
+            width: 450px;
+            z-index: 1;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: all 0.8s ease cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .loaded .container {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        h1 {
+            color: #d14960;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            word-wrap: break-word;
+        }
+
+        /* Tombol-tombol */
+        .btn {
+            background-color: #ff6b81;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(255, 107, 129, 0.4);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 107, 129, 0.6);
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-yes {
+            background-color: #2ed573;
+            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.4);
+        }
+        .btn-yes:hover {
+            box-shadow: 0 8px 20px rgba(46, 213, 115, 0.6);
+        }
+
+        .btn-no {
+            background-color: #ff4757;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+        }
+        .btn-no:hover {
+            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.6);
+        }
+
+        /* Elemen Tersembunyi */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Animasi Balon */
+        .balloon {
+            position: absolute;
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            bottom: -100px;
+            animation: floatUp 4s linear forwards;
+            opacity: 0.85;
+        }
+
+        .balloon::before {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 22px;
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+        }
+
+        .balloon::after {
+            content: "";
+            position: absolute;
+            bottom: -35px;
+            left: 25px;
+            width: 1px;
+            height: 30px;
+            background-color: rgba(0,0,0,0.2);
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                bottom: -100px;
+            }
+            100% {
+                transform: translateY(-120vh) rotate(10deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cloud-container">
+        <div class="cloud cloud-left"></div>
+        <div class="cloud cloud-right"></div>
+    </div>
+
+    <div class="container">
+        <div id="section1">
+            <h1 id="text1">maafin aku ya nira aku salah kemarin lalai ga perhatiin kamu</h1>
+            <button class="btn" onclick="showNext()">Next</button>
+        </div>
+
+        <div id="section2" class="hidden">
+            <h1 id="text2">mau dimaafin ga?</h1>
+            <div class="btn-container">
+                <button class="btn btn-yes" onclick="answerYes()">Mau</button>
+                <button class="btn btn-no" onclick="answerNo()">Tidak</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Trigger animasi awan membuka setelah halaman selesai dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.body.classList.add('loaded');
+            }, 300); // Delay sedikit agar transisi terlihat mulus
+        });
+
+        // Fungsi tombol Next
+        function showNext() {
+            const sec1 = document.getElementById('section1');
+            const sec2 = document.getElementById('section2');
+            
+            sec1.style.opacity = '0';
+            setTimeout(() => {
+                sec1.classList.add('hidden');
+                sec2.classList.remove('hidden');
+                // Sedikit delay untuk efek fade-in pada pertanyaan kedua
+                sec2.style.opacity = '0';
+                setTimeout(() => { sec2.style.opacity = '1'; }, 50);
+            }, 400);
+        }
+
+        // Fungsi jika menjawab "Mau" (Hijau + Balon)
+        function answerYes() {
+            document.body.style.backgroundColor = "#2ed573"; // Berubah jadi hijau dasar yang fresh
+            document.getElementById('text2').innerText = "Makasih ya Nira! ❤️";
+            document.querySelector('.btn-container').classList.add('hidden');
+            
+            // Membuat efek balon muncul dari bawah secara acak
+            for (let i = 0; i < 30; i++) {
+                setTimeout(createBalloon, i * 150);
+            }
+        }
+
+        // Fungsi jika menjawab "Tidak" (Merah)
+        function answerNo() {
+            document.body.style.backgroundColor = "#ff4757"; // Berubah jadi merah hangat/pastellish
+            document.getElementById('text2').innerText = "Yah... plis maafin aku ya? 🥺";
+            document.querySelector('.btn-container').classList.add('hidden');
+        }
+
+        // Generator Balon Otomatis
+        function createBalloon() {
+            const colors = ['#ff4757', '#ffa502', '#1e90ff', '#ff6b81', '#ffffff', '#eccc68'];
+            const balloon = document.createElement('div');
+            balloon.classList.add('balloon');
+            
+            // Mengatur posisi dan warna acak
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            balloon.style.backgroundColor = randomColor;
+            balloon.style.left = Math.random() * 100 + "vw";
+            
+            // Atur warna tali/segitiga di bawah balon sesuai warna balonnya
+            balloon.style.setProperty('--balloon-color', randomColor); 
+            
+            // Variasi kecepatan terbang
+            const duration = Math.random() * 2 + 3; // antara 3 sampai 5 detik
+            balloon.style.animationDuration = duration + "s";
+
+            document.body.appendChild(balloon);
+
+            // Hapus balon dari DOM setelah animasi selesai agar tidak memberatkan browser
+            setTimeout(() => {
+                balloon.remove();
+            }, duration * 1000);
+        }
+    </script>
+</body>
+</html>
